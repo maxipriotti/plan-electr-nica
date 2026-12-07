@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi carrera | Ingeniería Electrónica UTN FRC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Mi carrera</h1><p class="sub">Ingeniería Electrónica · UTN Facultad Regional Córdoba · Plan 2023</p></div>
+ <div class="actions">
+  <button class="secondary" id="exportBtn">Exportar copia</button>
+  <button class="secondary" id="importBtn">Importar copia</button>
+  <input type="file" id="importFile" accept="application/json" hidden>
+ </div>
+</header>
+<section class="stats">
+ <div class="stat"><small>Promedio con aplazos</small><strong id="avgAll">—</strong></div>
+ <div class="stat"><small>Promedio sin aplazos</small><strong id="avgPass">—</strong></div>
+ <div class="stat"><small>Materias aprobadas</small><strong id="approvedCount">0</strong></div>
+ <div class="stat"><small>Materias regulares</small><strong id="regularCount">0</strong></div>
+</section>
+<section class="panel progressbox">
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong>Avance de materias obligatorias</strong><span id="progressText">0 de 37 aprobadas</span></div>
+ <div class="progressline"><span id="progressBar"></span></div>
+ <div class="meta" style="margin-top:8px">El avance se calcula sobre las 37 asignaturas obligatorias; las electivas se muestran aparte.</div>
+</section>
+<div class="toolbar">
+ <input id="search" placeholder="Buscar materia...">
+ <select id="filter"><option value="todas">Todos los estados</option><option value="aprobada">Aprobadas</option><option value="regular">Regulares</option><option value="no">No cursadas</option></select>
+ <select id="group"><option value="obligatorias">Materias obligatorias</option><option value="electivas">Electivas</option><option value="todas">Todas</option></select>
+</div>
+<div id="subjects"></div>
+<footer>Los datos se guardan automáticamente en este navegador. Usá “Exportar copia” para respaldarlos o trasladarlos a otro dispositivo. No ingreses aquí tu contraseña de Autogestión.</footer>
+</div>
+
+<div class="modal-back" id="modalBack">
+ <div class="modal">
+  <h2 id="modalTitle">Materia</h2><p>Elegí el estado y registrá los intentos de examen.</p>
+  <div class="formrow">
+   <label>Estado
+    <select id="editStatus"><option value="no">No cursada</option><option value="regular">Regular</option><option value="aprobada">Aprobada</option></select>
+   </label>
+  </div>
+  <div class="formrow">
+   <label>Nota numérica
+    <input type="number" id="attemptGrade" min="0" max="10" step="1" placeholder="Ej. 8">
+   </label>
+   <label style="justify-content:end"><span>&nbsp;</span><button id="addAttempt">Agregar nota</button></label>
+  </div>
+  <div class="attempts" id="attemptList"></div>
+  <div class="modal-actions"><button class="danger" id="clearSubject">Borrar datos de materia</button><div><button class="secondary" id="cancelModal">Cancelar</button> <button id="saveSubject">Guardar</button></div></div>
+ </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
